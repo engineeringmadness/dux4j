@@ -15,7 +15,7 @@ public class TimeTravel<T> {
     public static final Integer snapshotNumberLimit = 100;
     public static final Integer snapshotThreshold = 10;
     private final List<Action> actions;
-    private final List<T> checkpointStates = new ArrayList<>();
+    private final List<T> checkpointStates = Collections.synchronizedList(new ArrayList<>());
     private Integer index;
     // Number of oldest checkpoints evicted by pruning; offsets checkpointStates
     // indexing so getSnapshot still maps an action index to the right checkpoint.
@@ -35,7 +35,11 @@ public class TimeTravel<T> {
             checkpointStates.add(newState);
             // Prune oldest snapshots when the limit is breached to bound memory.
             if(checkpointStates.size() > snapshotNumberLimit) {
-                checkpointStates.subList(0, snapshotThreshold).clear();
+                synchronized (checkpointStates) {
+                    for (int i = 0; i < snapshotThreshold; i++) {
+                        checkpointStates.removeFirst();
+                    }
+                }
                 evictedCheckpoints += snapshotThreshold;
             }
         }
@@ -66,9 +70,9 @@ public class TimeTravel<T> {
 
     public List<String> getFullActionHistory() {
         return this.actions.stream()
+                .limit(index + 1)
                 .map(x -> x.getType())
-                .collect(Collectors.toList())
-                .subList(0,index+1);
+                .collect(Collectors.toList());
     }
 
     public List<Action> getActionToRecreate() {
@@ -83,7 +87,7 @@ public class TimeTravel<T> {
     }
 
     public T getInitialState() {
-        return (T) this.actions.get(0).getPayload();
+        return (T) this.actions.getFirst().getPayload();
     }
 
     public T getSnapshot() {

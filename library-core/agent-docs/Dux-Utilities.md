@@ -12,20 +12,14 @@ myStore.dispatch(Utilities.actionCreator(ACTION_SET_NAME, "Hello there"));
 ```java
  Reducer<CombinedState> authorReducer = (action, state) -> {
     switch (action.getType()) {
-        case ACTION_SET_AUTHOR:
-            Author author = (Author) action.getPayload();
-            state.setAuthor(author);
-            break;
+        case ACTION_SET_AUTHOR -> state.setAuthor((Author) action.getPayload());
     }
     return state;
 };
 
 Reducer<CombinedState> bookReducer = (action, state) -> {
     switch (action.getType()) {
-        case ACTION_SET_BOOK:
-            Book book = (Book) action.getPayload();
-            state.setBook(book);
-            break;
+        case ACTION_SET_BOOK -> state.setBook((Book) action.getPayload());
     }
     return state;
 };

@@ -31,7 +31,12 @@ POST /api/dispatch ──► MainController ──► DuxSlice (Redux Store)
 
 ## Quick Start
 
+This module depends on the `library-core` module in the same repository via the Maven reactor. Build from the repository root so the local library is used instead of a published artifact:
+
 ```bash
+# from the repository root
+mvn install -DskipTests
+
 cd spring-boot-starter
 mvn spring-boot:run
 ```
@@ -118,7 +123,7 @@ src/main/resources/
 
 | Dependency | Purpose |
 |---|---|
-| Dux4j 2.0.0 | Redux-style state management |
+| Dux4j 3.4.0 (local `library-core` module) | Redux-style state management |
 | Spring Boot 4.1.0 | Application framework |
 | Spring Data JPA | Database access layer |
 | SQLite + Hibernate Community Dialects | Embedded persistence |

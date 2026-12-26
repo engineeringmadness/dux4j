@@ -12,10 +12,7 @@ public static final String TRANSFORMED_INPUT = "Lord Voldemort";
 
 Reducer<UserProfile> reducer = (action, state) -> {
     switch (action.getType()) {
-        case ACTION_SET_NAME:
-            String newName = action.getPayload().toString();
-            state.setName(newName);
-            break;
+        case ACTION_SET_NAME -> state.setName(action.getPayload().toString());
     }
     return state;
 };

@@ -38,16 +38,10 @@ Once we have our application state model setup then we need to define our reduce
 ```java
 Reducer<UserProfile> reducer = (action, state) -> {
     switch (action.getType()) {
-        case "SET_EMAIL":
-            String newEmail = action.getPayload().toString();
-            state.setEmail(newEmail);
-            break;
-        case "SET_NAME":
-            String newName = action.getPayload().toString();
-            state.setName(newName);
-            break;
-   }
-   return state;
+        case "SET_EMAIL" -> state.setEmail(action.getPayload().toString());
+        case "SET_NAME" -> state.setName(action.getPayload().toString());
+    }
+    return state;
 };
 ```
 The reducer has few interesting characteristics. Firstly similar to Redux, we implement it using a switch case statement on the action type attribute. The reducer must return the new state otherwise the store will not function properly. 
@@ -82,4 +76,16 @@ myStore.subscribe(x -> {
 });
 ```
 
-By default the subscribers are notified of state changes in async manner which are implemented using the CompletableFuture API.
+By default subscribers are notified synchronously, on the dispatching thread, before `dispatch` returns. This preserves notification ordering relative to dispatches.
+
+If a subscriber performs blocking work and you do not want it to hold up dispatch, enable asynchronous notifications on the builder:
+
+```java
+DuxStore<UserProfile> myStore = new DuxStoreBuilder<UserProfile>()
+        .setInitialState(initialState)
+        .setReducer(reducer)
+        .enableAsyncNotifications()
+        .build();
+```
+
+Async notifications run on virtual threads, so blocking subscribers do not starve a shared platform thread pool.

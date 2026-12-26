@@ -8,28 +8,33 @@ import org.flux.store.api.v2.Slice;
 import org.flux.store.main.v1.DuxStore;
 import org.flux.store.utils.Utilities;
 
-import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 
 public class DuxSlice<T extends State> implements Slice<T> {
 
     private DuxStore<T> store;
-    private List<String> actions;
+    private Set<String> actions;
 
-    private DuxSlice(DuxStore<T> store, List<String> actions) {
+    private DuxSlice(DuxStore<T> store, Set<String> actions) {
         this.store = store;
         this.actions = actions;
     }
 
     public static <T extends State> DuxSlice<T> createSlice(T initialState, Map<String, Reducer<T>> reducers, List<Consumer<T>> subscribers, Middleware<T> middleware) {
+        Map<String, Reducer<T>> normalizedReducers = new HashMap<>();
+        for (Map.Entry<String, Reducer<T>> entry : reducers.entrySet()) {
+            normalizedReducers.put(entry.getKey().toLowerCase(Locale.ROOT), entry.getValue());
+        }
         Reducer<T> reducer = (action, state) -> {
-            for (String key: reducers.keySet()) {
-                if(action.getType().equalsIgnoreCase(key)) {
-                    Reducer<T> current = reducers.get(key);
-                    state = current.reduce(action,state);
-                }
+            Reducer<T> current = normalizedReducers.get(action.getType().toLowerCase(Locale.ROOT));
+            if (current != null) {
+                state = current.reduce(action, state);
             }
             return state;
         };
@@ -42,7 +47,7 @@ public class DuxSlice<T extends State> implements Slice<T> {
         for (Consumer<T> subscriber: subscribers) {
             myStore.subscribe(subscriber);
         }
-        DuxSlice<T> slice = new DuxSlice<>(myStore, new ArrayList<>(reducers.keySet()));
+        DuxSlice<T> slice = new DuxSlice<>(myStore, new HashSet<>(reducers.keySet()));
         return slice;
     }
 

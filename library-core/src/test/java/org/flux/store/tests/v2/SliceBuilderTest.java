@@ -7,6 +7,7 @@ import org.flux.store.tests.domain.UserProfile;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -14,11 +15,11 @@ import static org.junit.jupiter.api.Assertions.*;
 public class SliceBuilderTest {
 
     private Slice<UserProfile> slice;
-
-    private boolean sampleState;
+    private final AtomicInteger notificationCount = new AtomicInteger();
 
     @BeforeEach
     public void init() {
+        notificationCount.set(0);
         this.slice = new DuxSliceBuilder<UserProfile>()
                 .setInitialState(new UserProfile("Karan Gupta", "karan@hello.com"))
                 .addReducer("setEmail", (action, state) -> {
@@ -30,14 +31,7 @@ public class SliceBuilderTest {
                     return state;
                 })
                 .addSubscriber((state) -> System.out.println(state))
-                .addSubscriber((state) -> {
-                    try {
-                        Thread.sleep(5000);
-                        sampleState = true;
-                    } catch (InterruptedException e) {
-                        throw new RuntimeException(e);
-                    }
-                })
+                .addSubscriber((state) -> notificationCount.incrementAndGet())
                 .build();
     }
 
@@ -51,7 +45,7 @@ public class SliceBuilderTest {
         setEmail.accept(newEmail);
         assertEquals(newName, slice.getState().getName());
         assertEquals(newEmail, slice.getState().getEmail());
-        assertFalse(sampleState);
+        assertEquals(2, notificationCount.get(), "Subscribers are notified synchronously before dispatch returns");
     }
 
     @Test

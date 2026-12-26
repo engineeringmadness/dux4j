@@ -7,6 +7,7 @@ import org.flux.store.api.v1.State;
 @Setter
 @AllArgsConstructor
 @ToString
+@EqualsAndHashCode
 public class UserProfile implements State {
     private String name;
     private String email;
