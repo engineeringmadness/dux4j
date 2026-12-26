@@ -16,9 +16,7 @@ public class DuxStoreBuilder<T extends State> {
     private Reducer<T> reducer;
     public List<Consumer<T>> listeners = new ArrayList<>();
     private Middleware<T> middleware;
-    private String backupPath;
-    private Boolean autoBackup = false;
-    private Boolean asyncFlag = false;
+    private Boolean asyncNotifications = false;
 
     public DuxStoreBuilder<T> setInitialState(T initialState) {
         this.initialState = initialState;
@@ -40,14 +38,8 @@ public class DuxStoreBuilder<T extends State> {
         return this;
     }
 
-    public DuxStoreBuilder<T> enableAutoBackup(String backupPath) {
-        this.autoBackup = true;
-        this.backupPath = backupPath;
-        return this;
-    }
-
     public DuxStoreBuilder<T> enableAsyncNotifications() {
-        this.asyncFlag = true;
+        this.asyncNotifications = true;
         return this;
     }
 
