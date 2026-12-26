@@ -28,7 +28,7 @@
 	</scm>
 	<properties>
 		<java.version>21</java.version>
-		<dux4j.version>3.4.0</dux4j.version>
+		<dux4j.version>4.0.0</dux4j.version>
 	</properties>
 	<dependencies>
 		<dependency>

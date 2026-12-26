@@ -123,7 +123,7 @@ src/main/resources/
 
 | Dependency | Purpose |
 |---|---|
-| Dux4j 3.4.0 (local `library-core` module) | Redux-style state management |
+| Dux4j 4.0.0 (local `library-core` module) | Redux-style state management |
 | Spring Boot 4.1.0 | Application framework |
 | Spring Data JPA | Database access layer |
 | SQLite + Hibernate Community Dialects | Embedded persistence |

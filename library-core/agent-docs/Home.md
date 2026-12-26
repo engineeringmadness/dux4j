@@ -12,7 +12,7 @@ Add the library as a maven dependency
 <dependency>
     <groupId>dev.engineeringmadness</groupId>
     <artifactId>dux4j</artifactId>
-    <version>2.0.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 

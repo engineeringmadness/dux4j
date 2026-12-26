@@ -23,7 +23,7 @@ Dux4J requires Java 21+.
 <dependency>
     <groupId>dev.engineeringmadness</groupId>
     <artifactId>dux4j</artifactId>
-    <version>3.6.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
